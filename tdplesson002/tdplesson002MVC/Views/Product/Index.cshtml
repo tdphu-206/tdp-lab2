@@ -1,0 +1,51 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+    var categories = ViewBag.Categories as List<tdplesson002MVC.Models.Category>;
+    var products = ViewBag.Products as List<tdplesson002MVC.Models.Product>;
+}
+
+<div class="row">
+    <div class="col-md-3">
+        <h3>DANH MỤC</h3>
+        <ul class="list-group">
+            <a href="@Url.RouteUrl("product_index")" class="list-group-item">Tất cả sản phẩm</a>
+            @if (categories != null)
+            {
+                @foreach (var cat in categories)
+                {
+                    <a href="@Url.RouteUrl("product_index", new { categoryId = cat.Id })" class="list-group-item">
+                        @cat.Name
+                    </a>
+                }
+            }
+        </ul>
+    </div>
+
+    <div class="col-md-9">
+        <h3>Danh sách sản phẩm</h3>
+        <div class="row">
+            @if (products != null)
+            {
+                @foreach (var item in products)
+                {
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 p-2 border">
+                            <img src="@item.Image" class="card-img-top" alt="@item.Name" style="height: 200px; object-fit: cover;">
+                            <div class="card-body">
+                                <h5 class="card-title">@item.Name</h5>
+                                <p class="card-text text-danger">
+                                    <del class="text-muted">@item.Price.ToString("N0") đ</del>
+                                    <strong>@item.SalePrice.ToString("N0") đ</strong>
+                                </p>
+                                <a asp-route="product_detail" asp-route-id="@item.Id" class="btn btn-success btn-block w-100">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
